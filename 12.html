@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XML to XSL Transformation - Professional XSLT Tutorial</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-xml-doc.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 25%, #0f3460 50%, #1a1a2e 75%, #16213e 100%);
+            background-attachment: fixed;
+            color: #ffffff;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Animated Background Elements */
+        .bg-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .transform-node {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: rgba(168, 85, 247, 0.8);
+            border-radius: 50%;
+            animation: transformPulse 3s ease-in-out infinite;
+        }
+
+        .transform-node:nth-child(1) { top: 20%; left: 15%; animation-delay: 0s; }
+        .transform-node:nth-child(2) { top: 35%; right: 20%; animation-delay: 1s; }
+        .transform-node:nth-child(3) { top: 70%; left: 25%; animation-delay: 2s; }
+        .transform-node:nth-child(4) { top: 50%; right: 30%; animation-delay: 0.5s; }
+        .transform-node:nth-child(5) { top: 85%; left: 60%; animation-delay: 1.5s; }
+        .transform-node:nth-child(6) { top: 10%; right: 10%; animation-delay: 2.5s; }
+
+        @keyframes transformPulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.8;
+                box-shadow: 0 0 15px rgba(168, 85, 247, 0.6);
+            }
+            50% {
+                transform: scale(1.8);
+                opacity: 1;
+                box-shadow: 0 0 30px rgba(168, 85, 247, 1);
+            }
+        }
+
+        /* Main Container */
+        .xslt-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #a855f7, #c084fc, #ddd6fe, #a855f7);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: titleGlow 4s ease-in-out infinite;
+            margin-bottom: 15px;
+            text-shadow: 0 0 40px rgba(168, 85, 247, 0.4);
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .subtitle {
+            color: #94a3b8;
+            font-size: 1.2rem;
+            opacity: 0.9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(600px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .content-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 35px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+            animation: cardSlideIn 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .content-card:nth-child(1) { animation-delay: 0.2s; }
+        .content-card:nth-child(2) { animation-delay: 0.4s; }
+
+        @keyframes cardSlideIn {
+            to { opacity: 1; transform: translateY(0); }
+            from { opacity: 0; transform: translateY(20px); }
+        }
+
+        .content-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(168, 85, 247, 0.2);
+            border-color: rgba(168, 85, 247, 0.3);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            color: #a855f7;
+            background: rgba(168, 85, 247, 0.1);
+            padding: 20px;
+            border-radius: 20px;
+            border: 2px solid rgba(168, 85, 247, 0.2);
+        }
+
+        .card-title {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin: 0;
+        }
+
+        .card-content {
+            color: #cbd5e1;
+            line-height: 1.7;
+        }
+
+        /* Code Blocks */
+        .code-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 25px 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .code-title {
+            color: #a855f7;
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .code-block {
+            background: #1e293b;
+            border-radius: 15px;
+            padding: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .code-block::before {
+            content: '';
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ff5f56;
+            box-shadow: 20px 0 0 #ffbd2e, 40px 0 0 #27ca3f;
+        }
+
+        .code-block pre {
+            margin: 0;
+            padding-top: 10px;
+        }
+
+        .code-block code {
+            color: #e2e8f0;
+            font-family: 'Fira Code', 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Transformation Flow */
+        .flow-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+        }
+
+        .flow-title {
+            font-size: 2rem;
+            color: #a855f7;
+            margin-bottom: 30px;
+        }
+
+        .flow-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        .flow-step {
+            background: rgba(168, 85, 247, 0.1);
+            border: 2px solid rgba(168, 85, 247, 0.3);
+            border-radius: 15px;
+            padding: 20px;
+            min-width: 150px;
+            transition: all 0.3s ease;
+        }
+
+        .flow-step:hover {
+            background: rgba(168, 85, 247, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .flow-step-icon {
+            font-size: 2rem;
+            color: #a855f7;
+            margin-bottom: 10px;
+        }
+
+        .flow-step-title {
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 5px;
+        }
+
+        .flow-step-desc {
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+
+        .flow-arrow {
+            font-size: 2rem;
+            color: #a855f7;
+            animation: arrowPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes arrowPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        /* Interactive Demo */
+        .demo-section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 50px;
+            margin-top: 60px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .demo-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .demo-title {
+            font-size: 2.5rem;
+            color: #a855f7;
+            margin-bottom: 15px;
+        }
+
+        .demo-description {
+            color: #94a3b8;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .demo-controls {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .demo-btn {
+            background: linear-gradient(135deg, #a855f7 0%, #c084fc 100%);
+            color: white;
+            border: none;
+            padding: 18px 35px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(168, 85, 247, 0.4);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .demo-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(168, 85, 247, 0.6);
+        }
+
+        .demo-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .demo-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .output-area {
+            background: #1e293b;
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            min-height: 300px;
+            font-family: 'Fira Code', monospace;
+            white-space: pre-line;
+            color: #e2e8f0;
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .output-area::before {
+            content: 'Output';
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: #64748b;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* Loading Animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #a855f7;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Success Animation */
+        .success-message {
+            text-align: center;
+            padding: 20px;
+            background: rgba(34, 197, 94, 0.2);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            border-radius: 15px;
+            color: #22c55e;
+            font-weight: 600;
+            animation: fadeIn 0.5s ease-out;
+            margin-top: 20px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Error Message */
+        .error-message {
+            text-align: center;
+            padding: 20px;
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            border-radius: 15px;
+            color: #ef4444;
+            font-weight: 600;
+            animation: fadeIn 0.5s ease-out;
+            margin-top: 20px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .flow-diagram {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .flow-arrow {
+                transform: rotate(90deg);
+            }
+
+            .demo-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .code-block {
+                font-size: 0.8rem;
+            }
+
+            .output-area {
+                font-size: 0.8rem;
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .title {
+                font-size: 2rem;
+            }
+
+            .content-card {
+                padding: 25px;
+            }
+
+            .demo-section {
+                padding: 30px;
+            }
+
+            .flow-step {
+                min-width: 120px;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background Elements -->
+    <div class="bg-elements">
+        <div class="transform-node"></div>
+        <div class="transform-node"></div>
+        <div class="transform-node"></div>
+        <div class="transform-node"></div>
+        <div class="transform-node"></div>
+        <div class="transform-node"></div>
+    </div>
+
+    <div class="xslt-container">
+        <!-- Header Section -->
+        <div class="header">
+            <h1 class="title">XML to XSL Transformation</h1>
+            <p class="subtitle">
+                <i class="fas fa-magic"></i>
+                Mastering XSLT - Transforming XML Data into Beautiful HTML
+                <i class="fas fa-wand-magic-sparkles"></i>
+            </p>
+        </div>
+
+        <!-- Transformation Flow -->
+        <div class="flow-section">
+            <h2 class="flow-title">
+                <i class="fas fa-route"></i>
+                XSLT Transformation Process
+            </h2>
+            <div class="flow-diagram">
+                <div class="flow-step">
+                    <div class="flow-step-icon">
+                        <i class="fas fa-file-code"></i>
+                    </div>
+                    <div class="flow-step-title">XML Source</div>
+                    <div class="flow-step-desc">Input data structure</div>
+                </div>
+                <div class="flow-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-step-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <div class="flow-step-title">XSLT Processor</div>
+                    <div class="flow-step-desc">Transformation engine</div>
+                </div>
+                <div class="flow-arrow">
+                    <i class="fas fa-arrow-right"></i>
+                </div>
+                <div class="flow-step">
+                    <div class="flow-step-icon">
+                        <i class="fas fa-table"></i>
+                    </div>
+                    <div class="flow-step-title">HTML Output</div>
+                    <div class="flow-step-desc">Formatted result</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content-grid">
+            <!-- XML Source -->
+            <div class="content-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-file-code"></i>
+                    </div>
+                    <h2 class="card-title">XML Source Data</h2>
+                </div>
+                <div class="card-content">
+                    <p>This XML document contains student information that will be transformed using XSLT. The data includes names, courses, and grades for each student.</p>
+
+                    <div class="code-section">
+                        <h3 class="code-title">
+                            <i class="fas fa-database"></i>
+                            Student Data Structure
+                        </h3>
+                        <div class="code-block">
+                            <pre><code class="language-xml"><?xml version="1.0" encoding="UTF-8"?>
+&lt;students&gt;
+    &lt;student&gt;
+        &lt;name&gt;Ritesh Patil&lt;/name&gt;
+        &lt;course&gt;Computer Science&lt;/course&gt;
+        &lt;grade&gt;A&lt;/grade&gt;
+    &lt;/student&gt;
+    &lt;student&gt;
+        &lt;name&gt;Priya Sharma&lt;/name&gt;
+        &lt;course&gt;Information Technology&lt;/course&gt;
+        &lt;grade&gt;A+&lt;/grade&gt;
+    &lt;/student&gt;
+    &lt;student&gt;
+        &lt;name&gt;Amit Kumar&lt;/name&gt;
+        &lt;course&gt;Mechanical Engineering&lt;/course&gt;
+        &lt;grade&gt;B+&lt;/grade&gt;
+    &lt;/student&gt;
+&lt;/students&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- XSLT Stylesheet -->
+            <div class="content-card">
+                <div class="card-header">
+                    <div class="card-icon">
+                        <i class="fas fa-magic"></i>
+                    </div>
+                    <h2 class="card-title">XSLT Stylesheet</h2>
+                </div>
+                <div class="card-content">
+                    <p>The XSLT stylesheet defines how to transform the XML data into HTML. It uses templates and XPath expressions to select and format the data.</p>
+
+                    <div class="code-section">
+                        <h3 class="code-title">
+                            <i class="fas fa-scroll"></i>
+                            Transformation Rules
+                        </h3>
+                        <div class="code-block">
+                            <pre><code class="language-xml"><?xml version="1.0" encoding="UTF-8"?>
+&lt;xsl:stylesheet version="1.0"
+    xmlns:xsl="http://www.w3.org/1999/XSL/Transform"&gt;
+
+    &lt;xsl:template match="/"&gt;
+        &lt;html&gt;
+            &lt;head&gt;
+                &lt;title&gt;Student Report&lt;/title&gt;
+                &lt;style&gt;
+                    body { font-family: Arial, sans-serif; margin: 20px; }
+                    table { border-collapse: collapse; width: 100%; }
+                    th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+                    th { background-color: #a855f7; color: white; }
+                    tr:nth-child(even) { background-color: #f2f2f2; }
+                &lt;/style&gt;
+            &lt;/head&gt;
+            &lt;body&gt;
+                &lt;h1&gt;📚 Student Information Report&lt;/h1&gt;
+                &lt;table&gt;
+                    &lt;tr&gt;
+                        &lt;th&gt;👤 Name&lt;/th&gt;
+                        &lt;th&gt;📖 Course&lt;/th&gt;
+                        &lt;th&gt;🏆 Grade&lt;/th&gt;
+                    &lt;/tr&gt;
+                    &lt;xsl:for-each select="students/student"&gt;
+                        &lt;tr&gt;
+                            &lt;td&gt;&lt;xsl:value-of select="name"/&gt;&lt;/td&gt;
+                            &lt;td&gt;&lt;xsl:value-of select="course"/&gt;&lt;/td&gt;
+                            &lt;td&gt;&lt;xsl:value-of select="grade"/&gt;&lt;/td&gt;
+                        &lt;/tr&gt;
+                    &lt;/xsl:for-each&gt;
+                &lt;/table&gt;
+            &lt;/body&gt;
+        &lt;/html&gt;
+    &lt;/xsl:template&gt;
+
+&lt;/xsl:stylesheet&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interactive Demo Section -->
+        <div class="demo-section">
+            <div class="demo-header">
+                <h2 class="demo-title">
+                    <i class="fas fa-play-circle"></i>
+                    Live XSLT Transformation Demo
+                </h2>
+                <p class="demo-description">Experience the power of XSLT! Click the button below to transform the XML data into a beautiful HTML table using XSLT processing.</p>
+            </div>
+
+            <div class="demo-controls">
+                <button class="demo-btn" id="transformBtn" onclick="transformXML()">
+                    <i class="fas fa-magic"></i>
+                    Transform XML with XSLT
+                </button>
+                <button class="demo-btn" id="clearBtn" onclick="clearOutput()" style="background: linear-gradient(135deg, #ef4444 0%, #f87171 100%);">
+                    <i class="fas fa-trash"></i>
+                    Clear Output
+                </button>
+            </div>
+
+            <div id="outputArea" class="output-area">
+                Click "Transform XML with XSLT" to see the transformation result...
+            </div>
+
+            <div id="successMessage" class="success-message" style="display: none;">
+                <i class="fas fa-check-circle"></i> XSLT transformation completed successfully!
+            </div>
+
+            <div id="errorMessage" class="error-message" style="display: none;">
+                <i class="fas fa-exclamation-triangle"></i> Transformation error occurred!
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // XML Data
+        const xmlData = `<?xml version="1.0" encoding="UTF-8"?>
+<students>
+    <student>
+        <name>Ritesh Patil</name>
+        <course>Computer Science</course>
+        <grade>A</grade>
+    </student>
+    <student>
+        <name>Priya Sharma</name>
+        <course>Information Technology</course>
+        <grade>A+</grade>
+    </student>
+    <student>
+        <name>Amit Kumar</name>
+        <course>Mechanical Engineering</course>
+        <grade>B+</grade>
+    </student>
+</students>`;
+
+        // XSLT Stylesheet
+        const xsltData = `<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+    <xsl:template match="/">
+        <html>
+            <head>
+                <title>Student Report</title>
+                <style>
+                    body { font-family: Arial, sans-serif; margin: 20px; background: #f8f9fa; }
+                    h1 { color: #a855f7; text-align: center; margin-bottom: 30px; }
+                    table { border-collapse: collapse; width: 100%; margin: 0 auto; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+                    th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+                    th { background: linear-gradient(135deg, #a855f7 0%, #c084fc 100%); color: white; font-weight: 600; }
+                    tr:nth-child(even) { background-color: #f8f9fa; }
+                    tr:hover { background-color: #e9ecef; }
+                    .student-count { text-align: center; margin-top: 20px; color: #6c757d; }
+                </style>
+            </head>
+            <body>
+                <h1>📚 Student Information Report</h1>
+                <table>
+                    <tr>
+                        <th>👤 Name</th>
+                        <th>📖 Course</th>
+                        <th>🏆 Grade</th>
+                    </tr>
+                    <xsl:for-each select="students/student">
+                        <tr>
+                            <td><xsl:value-of select="name"/></td>
+                            <td><xsl:value-of select="course"/></td>
+                            <td><xsl:value-of select="grade"/></td>
+                        </tr>
+                    </xsl:for-each>
+                </table>
+                <div class="student-count">
+                    Total Students: <xsl:value-of select="count(students/student)"/>
+                </div>
+            </body>
+        </html>
+    </xsl:template>
+</xsl:stylesheet>`;
+
+        // Transform XML Function
+        function transformXML() {
+            const transformBtn = document.getElementById('transformBtn');
+            const outputArea = document.getElementById('outputArea');
+            const successMessage = document.getElementById('successMessage');
+            const errorMessage = document.getElementById('errorMessage');
+
+            // Hide messages
+            successMessage.style.display = 'none';
+            errorMessage.style.display = 'none';
+
+            // Show loading state
+            transformBtn.innerHTML = '<span class="loading"></span>Transforming...';
+            transformBtn.disabled = true;
+
+            // Simulate processing time
+            setTimeout(() => {
+                try {
+                    // Parse XML and XSLT
+                    const xmlDoc = new DOMParser().parseFromString(xmlData, 'text/xml');
+                    const xsltDoc = new DOMParser().parseFromString(xsltData, 'text/xml');
+
+                    // Check for parsing errors
+                    if (xmlDoc.getElementsByTagName('parsererror').length > 0) {
+                        throw new Error('XML parsing error: ' + xmlDoc.getElementsByTagName('parsererror')[0].textContent);
+                    }
+                    if (xsltDoc.getElementsByTagName('parsererror').length > 0) {
+                        throw new Error('XSLT parsing error: ' + xsltDoc.getElementsByTagName('parsererror')[0].textContent);
+                    }
+
+                    // Create XSLT processor
+                    const xsltProcessor = new XSLTProcessor();
+                    xsltProcessor.importStylesheet(xsltDoc);
+
+                    // Transform the XML
+                    const resultDoc = xsltProcessor.transformToDocument(xmlDoc);
+
+                    // Display result
+                    outputArea.innerHTML = resultDoc.documentElement.outerHTML;
+
+                    // Show success message
+                    successMessage.style.display = 'block';
+
+                } catch (error) {
+                    console.error('Transformation error:', error);
+                    outputArea.innerHTML = '<div style="color: #ef4444; text-align: center; padding: 20px;"><i class="fas fa-exclamation-triangle" style="font-size: 2rem; margin-bottom: 10px;"></i><br>Error: ' + error.message + '</div>';
+                    errorMessage.style.display = 'block';
+                }
+
+                // Reset button
+                transformBtn.innerHTML = '<i class="fas fa-magic"></i> Transform XML with XSLT';
+                transformBtn.disabled = false;
+            }, 2000);
+        }
+
+        // Clear Output Function
+        function clearOutput() {
+            const outputArea = document.getElementById('outputArea');
+            const successMessage = document.getElementById('successMessage');
+            const errorMessage = document.getElementById('errorMessage');
+
+            outputArea.innerHTML = 'Click "Transform XML with XSLT" to see the transformation result...';
+            successMessage.style.display = 'none';
+            errorMessage.style.display = 'none';
+        }
+
+        // Initialize Prism.js for syntax highlighting
+        document.addEventListener('DOMContentLoaded', function() {
+            // Prism is already loaded via CDN, syntax highlighting will work automatically
+        });
+    </script>
+</body>
+</html>

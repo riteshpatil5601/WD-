@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head><title>XML</title></head>
+<body>
+<h1>XML</h1>
+
+<h2>What is XML?</h2>
+<p>XML stores and transports data. Focuses on data structure, not appearance.</p>
+
+<h2>XML Example:</h2>
+<pre style="background:#f0f0f0;padding:10px;">
+&lt;?xml version="1.0"?&gt;
+&lt;students&gt;
+  &lt;student id="1"&gt;
+    &lt;name&gt;Ritesh Patil&lt;/name&gt;
+    &lt;course&gt;CS&lt;/course&gt;
+  &lt;/student&gt;
+&lt;/students&gt;
+</pre>
+
+<h2>Rules:</h2>
+<ul>
+<li>Case sensitive</li>
+<li>Proper closing tags</li>
+<li>One root element</li>
+</ul>
+
+<button onclick="parse()">Parse</button>
+<div id="out"></div>
+
+<script>
+function parse(){
+const xml=`<?xml version="1.0"?><students><student id="1"><name>Ritesh</name><course>CS</course></student></students>`;
+const p=new DOMParser();
+const d=p.parseFromString(xml,'text/xml');
+const s=d.getElementsByTagName('student')[0];
+document.getElementById('out').textContent='Name: '+s.getElementsByTagName('name')[0].textContent;
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete HTML Showcase</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Back to Index Button */
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .back-button i {
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+            padding: 40px 0;
+        }
+
+        .header h1 {
+            font-size: 3em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .section {
+            background: white;
+            margin-bottom: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 25px;
+            font-size: 1.5em;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .section-content {
+            padding: 30px;
+        }
+
+        .demo-section {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 5px solid #007bff;
+        }
+
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+        }
+
+        .result-box {
+            background: #e8f5e8;
+            border: 2px solid #28a745;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+
+        .interactive-demo {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background: #f8f9fa;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+
+        .resume-section {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .resume-item {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .job-title {
+            color: #2c3e50;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .company {
+            color: #7f8c8d;
+            font-style: italic;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .skill-tag {
+            background: #e9ecef;
+            padding: 8px 15px;
+            border-radius: 20px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .xml-example {
+            background: #f0f8ff;
+            border-left: 4px solid #007bff;
+        }
+
+        .xslt-example {
+            background: #fff5ee;
+            border-left: 4px solid #ff6347;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            padding: 40px 0;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .section-content {
+                padding: 20px;
+            }
+
+            .resume-section {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Back to Index Button -->
+    <a href="index.html" class="back-button">
+        <i class="fas fa-arrow-left"></i>
+        Back to Index
+    </a>
+
+    <div class="container">
+        <div class="header">
+            <h1>Complete HTML Showcase</h1>
+            <p>A comprehensive collection of HTML examples and implementations</p>
+        </div>
+
+        <!-- HTML Tables Section -->
+        <div class="section">
+            <div class="section-header">
+                📊 HTML Tables
+            </div>
+            <div class="section-content">
+                <p>HTML tables are used to display tabular data in rows and columns.</p>
+
+                <div class="demo-section">
+                    <h3>Sample Table:</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Age</th>
+                                <th>City</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>John Doe</td>
+                                <td>25</td>
+                                <td>New York</td>
+                            </tr>
+                            <tr>
+                                <td>Jane Smith</td>
+                                <td>30</td>
+                                <td>London</td>
+                            </tr>
+                            <tr>
+                                <td>Bob Johnson</td>
+                                <td>35</td>
+                                <td>Paris</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="code-block">
+&lt;table&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th&gt;Name&lt;/th&gt;
+            &lt;th&gt;Age&lt;/th&gt;
+            &lt;th&gt;City&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td&gt;John Doe&lt;/td&gt;
+            &lt;td&gt;25&lt;/td&gt;
+            &lt;td&gt;New York&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;
+                </div>
+            </div>
+        </div>
+
+        <!-- Employee Registration Form -->
+        <div class="section">
+            <div class="section-header">
+                👥 Employee Registration Form
+            </div>
+            <div class="section-content">
+                <p>Interactive forms collect user input and can process data with JavaScript.</p>
+
+                <div class="demo-section">
+                    <form id="empForm">
+                        <div class="form-group">
+                            <label>Name:</label>
+                            <input type="text" id="empName" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email:</label>
+                            <input type="email" id="empEmail" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Department:</label>
+                            <select id="empDept" required>
+                                <option value="">Select Department</option>
+                                <option value="HR">Human Resources</option>
+                                <option value="IT">Information Technology</option>
+                                <option value="Finance">Finance</option>
+                            </select>
+                        </div>
+                        <button type="submit">Register Employee</button>
+                    </form>
+                    <div id="empResult" class="result-box" style="display:none;"></div>
+                </div>
+
+                <div class="code-block">
+&lt;form id="empForm"&gt;
+    &lt;div class="form-group"&gt;
+        &lt;label&gt;Name:&lt;/label&gt;
+        &lt;input type="text" id="empName" required&gt;
+    &lt;/div&gt;
+    &lt;button type="submit"&gt;Register Employee&lt;/button&gt;
+&lt;/form&gt;
+                </div>
+            </div>
+        </div>
+
+        <!-- Resume Section -->
+        <div class="section">
+            <div class="section-header">
+                📄 Professional Resume
+            </div>
+            <div class="section-content">
+                <div class="demo-section">
+                    <h2 style="text-align:center; color:#2c3e50;">Ritesh L. Patil</h2>
+                    <p style="text-align:center; color:#7f8c8d;">📧 ritesh.patil@email.com | 📱 (555) 123-4567 | 📍 Mumbai, India</p>
+
+                    <h3>Education</h3>
+                    <div class="resume-section">
+                        <div class="resume-item">
+                            <div class="job-title">Bachelor of Engineering in Computer Science</div>
+                            <div class="company">DYPCET (Dr. D. Y. Patil College of Engineering and Technology)</div>
+                            <div>2018 - 2022 | GPA: 8.5/10</div>
+                        </div>
+                    </div>
+
+                    <h3>Skills</h3>
+                    <div class="skills-grid">
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">Node.js</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">PostgreSQL</span>
+                        <span class="skill-tag">MongoDB</span>
+                        <span class="skill-tag">AWS</span>
+                        <span class="skill-tag">Docker</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- XML Section -->
+        <div class="section">
+            <div class="section-header">
+                🔧 XML Study Guide
+            </div>
+            <div class="section-content">
+                <p>XML (eXtensible Markup Language) stores and transports data with focus on structure over presentation.</p>
+
+                <div class="demo-section xml-example">
+                    <h3>XML Example:</h3>
+                    <div class="code-block">
+&lt;?xml version="1.0"?&gt;
+&lt;students&gt;
+  &lt;student id="1"&gt;
+    &lt;name&gt;Ritesh Patil&lt;/name&gt;
+    &lt;course&gt;Computer Science&lt;/course&gt;
+    &lt;grade&gt;A&lt;/grade&gt;
+  &lt;/student&gt;
+&lt;/students&gt;
+                    </div>
+                </div>
+
+                <div class="interactive-demo">
+                    <button onclick="parseXMLDemo()">Parse XML</button>
+                    <div id="xmlResult" class="result-box" style="display:none;"></div>
+                </div>
+
+                <div class="code-block">
+function parseXML(xmlString) {
+    const parser = new DOMParser();
+    const xmlDoc = parser.parseFromString(xmlString, 'text/xml');
+    // Extract and display data...
+}
+                </div>
+            </div>
+        </div>
+
+        <!-- XSLT Transformation Section -->
+        <div class="section">
+            <div class="section-header">
+                🔄 XML to XSL Transformation
+            </div>
+            <div class="section-content">
+                <p>XSLT transforms XML documents into other formats like HTML using stylesheet rules.</p>
+
+                <div class="demo-section xslt-example">
+                    <h3>XSLT Example:</h3>
+                    <div class="code-block">
+&lt;xsl:stylesheet version="1.0"&gt;
+    &lt;xsl:template match="/"&gt;
+        &lt;html&gt;&lt;body&gt;
+            &lt;table&gt;
+                &lt;xsl:for-each select="students/student"&gt;
+                    &lt;tr&gt;
+                        &lt;td&gt;&lt;xsl:value-of select="name"/&gt;&lt;/td&gt;
+                    &lt;/tr&gt;
+                &lt;/xsl:for-each&gt;
+            &lt;/table&gt;
+        &lt;/body&gt;&lt;/html&gt;
+    &lt;/xsl:template&gt;
+&lt;/xsl:stylesheet&gt;
+                    </div>
+                </div>
+
+                <div class="interactive-demo">
+                    <button onclick="transformXMLDemo()">Transform XML</button>
+                    <div id="xsltResult" class="result-box" style="display:none;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <h3>🎉 Complete HTML Learning Journey</h3>
+        <p>From basic tables to advanced XML transformations</p>
+    </div>
+
+    <script>
+        // Employee Form Handler
+        document.getElementById('empForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('empName').value;
+            const email = document.getElementById('empEmail').value;
+            const dept = document.getElementById('empDept').value;
+
+            const result = document.getElementById('empResult');
+            result.style.display = 'block';
+            result.innerHTML = `<strong>Employee Registered!</strong><br>Name: ${name}<br>Email: ${email}<br>Department: ${dept}`;
+        });
+
+        // XML Parsing Demo
+        function parseXMLDemo() {
+            const xmlString = `<?xml version="1.0"?>
+<students>
+    <student id="1">
+        <name>Ritesh Patil</name>
+        <course>Computer Science</course>
+        <grade>A</grade>
+    </student>
+</students>`;
+
+            const parser = new DOMParser();
+            const xmlDoc = parser.parseFromString(xmlString, 'text/xml');
+            const student = xmlDoc.getElementsByTagName('student')[0];
+            const name = student.getElementsByTagName('name')[0].textContent;
+
+            const result = document.getElementById('xmlResult');
+            result.style.display = 'block';
+            result.innerHTML = `<strong>Parsed XML:</strong><br>Student Name: ${name}`;
+        }
+
+        // XSLT Transformation Demo
+        function transformXMLDemo() {
+            const xmlString = `<?xml version="1.0"?>
+<students>
+    <student><name>Ritesh Patil</name><course>CS</course></student>
+    <student><name>Priya Sharma</name><course>IT</course></student>
+</students>`;
+
+            const xsltString = `<?xml version="1.0"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+    <xsl:template match="/">
+        <table border="1">
+            <tr><th>Name</th><th>Course</th></tr>
+            <xsl:for-each select="students/student">
+                <tr>
+                    <td><xsl:value-of select="name"/></td>
+                    <td><xsl:value-of select="course"/></td>
+                </tr>
+            </xsl:for-each>
+        </table>
+    </xsl:template>
+</xsl:stylesheet>`;
+
+            try {
+                const xmlDoc = new DOMParser().parseFromString(xmlString, 'text/xml');
+                const xsltDoc = new DOMParser().parseFromString(xsltString, 'text/xml');
+                const xsltProcessor = new XSLTProcessor();
+                xsltProcessor.importStylesheet(xsltDoc);
+                const resultDoc = xsltProcessor.transformToDocument(xmlDoc);
+
+                const result = document.getElementById('xsltResult');
+                result.style.display = 'block';
+                result.innerHTML = resultDoc.documentElement.outerHTML;
+            } catch (error) {
+                document.getElementById('xsltResult').innerHTML = '<span style="color:red;">Error: ' + error.message + '</span>';
+            }
+        }
+    </script>
+</body>
+</html>

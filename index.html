@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Examples Index</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            padding: 60px 20px;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            background: linear-gradient(45deg, #fff, #f0f8ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            font-size: 1.3em;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            opacity: 0.8;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+
+        .project-header {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .project-number {
+            display: none;
+        }
+
+        .project-title {
+            font-size: 1.4em;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .project-description {
+            font-size: 1em;
+            opacity: 0.9;
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-features {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .project-features li {
+            padding: 5px 0;
+            font-size: 0.95em;
+            color: #666;
+        }
+
+        .project-features li:before {
+            content: "✓ ";
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .view-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .view-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .stats {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 40px;
+            text-align: center;
+            color: white;
+        }
+
+        .stats h3 {
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-item {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            padding: 40px 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer h3 {
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .footer p {
+            opacity: 0.8;
+            font-size: 1.1em;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5em;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-header {
+                padding: 20px;
+            }
+
+            .project-number {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>HTML Assignments Collection</h1>
+            <p>Complete Collection of HTML Examples & Implementations</p>
+            <div class="subtitle">Click on any assignment to explore</div>
+        </div>
+
+        <div class="stats">
+            <h3>📊 Project Statistics</h3>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-number">11</span>
+                    <span class="stat-label">HTML Projects</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">5</span>
+                    <span class="stat-label">Technologies</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Interactive</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">∞</span>
+                    <span class="stat-label">Learning</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="projects-grid">
+            <div class="project-card" onclick="window.location.href='2.html'">
+                <div class="project-header">
+                    <div class="project-title">Complete HTML Showcase</div>
+                    <div class="project-description">All-in-One Demo Page</div>
+                </div>
+                <div class="project-content">
+                    <ul class="project-features">
+                        <li>Tables, Forms & Resume</li>
+                        <li>XML & XSLT Examples</li>
+                        <li>Interactive Demos</li>
+                        <li>Modern Design</li>
+                    </ul>
+                    <button class="view-button" onclick="event.stopPropagation(); window.location.href='2.html'">View Assignment →</button>
+                </div>
+            </div>
+
+            <div class="project-card" onclick="window.location.href='3.html'">
+                <div class="project-header">
+                    <div class="project-title">Basic HTML Page</div>
+                    <div class="project-description">Simple Web Structure</div>
+                </div>
+                <div class="project-content">
+                    <ul class="project-features">
+                        <li>HTML5 Structure</li>
+                        <li>Basic Elements</li>
+                        <li>Text & Images</li>
+                        <li>Simple Links</li>
+                    </ul>
+                    <button class="view-button" onclick="event.stopPropagation(); window.location.href='3.html'">View Assignment →</button>
+                </div>
+            </div>
+
+            <div class="project-card" onclick="window.location.href='4.html'">
+                <div class="project-header">
+                    <div class="project-title">HTML Elements Demo</div>
+                    <div class="project-description">Core HTML Components</div>
+                </div>
+                <div class="project-content">
+                    <ul class="project-features">
+                        <li>Headings & Paragraphs</li>
+                        <li>Lists & Links</li>
+                        <li>Images & Media</li>
+                        <li>Semantic Elements</li>
+                    </ul>
+                    <button class="view-button" onclick="event.stopPropagation(); window.location.href='4.html'">View Assignment →</button>
+                </div>
+            </div>
+
+            <div class="project-card" onclick="window.location.href='5.html'">
+                <div class="project-header">
+                    <div class="project-title">CSS Styling Basics</div>
+                    <div class="project-description">Introduction to Styles</div>
+                </div>
+                <div class="project-content">
+                    <ul class="project-features">
+                        <li>CSS Selectors</li>
+                        <li>Colors & Fonts</li>
+                        <li>Layout Basics</li>
+                        <li>Responsive Design</li>
+                    </ul>
+                    <button class="view-button" onclick="event.stopPropagation(); window.location.href='5.html'">View Assignment →</button>
+                </div>
+            </div>
+
+            <div class="project-card" onclick="window.location.href='6.html'">
+                <div class="project-header">
+                    <div class="project-title">Interactive Elements</div>
+                    <div class="project-description">Buttons & Forms</div>
+                </div>
+                <div class="project-content">
+                    <ul class="project-features">
+                        <li>Form Controls</li>
+                        <li>Input Validation</li>
+                        <li>Event Handling</li>
+                        <li>User Interactions</li>
+                    </ul>
+                    <button class="view-button" onclick="event.stopPropagation(); window.location.href='6.html'">View Assignment →</button>
+                </div>
+            </div>
+
+            <div class="project-card" onclick="window.location.href='7.html'">
+                <div class="project-header">
+                    <div class="project-title">JavaScript Fundamentals</div>
+                    <div class="project-description">Programming Basics</div>
+                </div>
+                <div class="project-content">
+                    <ul class="project-features">
+                        <li>Variables & Functions</li>
+                        <li>DOM Manipulation</li>
+                        <li>Event Listeners</li>
+                        <li>Dynamic Content</li>
+                    </ul>
+                    <button class="view-button" onclick="event.stopPropagation(); window.location.href='7.html'">View Assignment →</button>
+                </div>
+            </div>
+
+            <div class="project-card" onclick="window.location.href='8.html'">
+                <div class="project-header">
+                    <div class="project-title">HTML Tables</div>
+                    <div class="project-description">Tabular Data Display</div>
+                </div>
+                <div class="project-content">
+                    <ul class="project-features">
+                        <li>Table Structure</li>
+                        <li>Headers & Cells</li>
+                        <li>Styling Tables</li>
+                        <li>Data Organization</li>
+                    </ul>
+                    <button class="view-button" onclick="event.stopPropagation(); window.location.href='8.html'">View Assignment →</button>
+                </div>
+            </div>
+
+            <div class="project-card" onclick="window.location.href='9.html'">
+                <div class="project-header">
+                    <div class="project-title">Employee Registration</div>
+                    <div class="project-description">Form Processing</div>
+                </div>
+                <div class="project-content">
+                    <ul class="project-features">
+                        <li>Registration Form</li>
+                        <li>Data Validation</li>
+                        <li>JavaScript Objects</li>
+                        <li>User Input Handling</li>
+                    </ul>
+                    <button class="view-button" onclick="event.stopPropagation(); window.location.href='9.html'">View Assignment →</button>
+                </div>
+            </div>
+
+            <div class="project-card" onclick="window.location.href='10.html'">
+                <div class="project-header">
+                    <div class="project-title">Professional Resume</div>
+                    <div class="project-description">CV/Resume Template</div>
+                </div>
+                <div class="project-content">
+                    <ul class="project-features">
+                        <li>Resume Layout</li>
+                        <li>Professional Design</li>
+                        <li>Skills Section</li>
+                        <li>Contact Information</li>
+                    </ul>
+                    <button class="view-button" onclick="event.stopPropagation(); window.location.href='10.html'">View Assignment →</button>
+                </div>
+            </div>
+
+            <div class="project-card" onclick="window.location.href='11.html'">
+                <div class="project-header">
+                    <div class="project-title">XML Study Guide</div>
+                    <div class="project-description">XML Fundamentals</div>
+                </div>
+                <div class="project-content">
+                    <ul class="project-features">
+                        <li>XML Structure</li>
+                        <li>Parsing Methods</li>
+                        <li>Validation Rules</li>
+                        <li>JavaScript Integration</li>
+                    </ul>
+                    <button class="view-button" onclick="event.stopPropagation(); window.location.href='11.html'">View Assignment →</button>
+                </div>
+            </div>
+
+            <div class="project-card" onclick="window.location.href='12.html'">
+                <div class="project-header">
+                    <div class="project-title">XML to XSL Transformation</div>
+                    <div class="project-description">Advanced XML Processing</div>
+                </div>
+                <div class="project-content">
+                    <ul class="project-features">
+                        <li>XSLT Stylesheets</li>
+                        <li>XML Transformation</li>
+                        <li>Template Matching</li>
+                        <li>Dynamic HTML Generation</li>
+                    </ul>
+                    <button class="view-button" onclick="event.stopPropagation(); window.location.href='12.html'">View Assignment →</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <h3>🚀 HTML Learning Journey Complete</h3>
+            <p>From basic HTML to advanced XML transformations - explore each assignment to master web development!</p>
+            <br>
+            <p style="font-size: 0.9em; opacity: 0.7;">Created with ❤️ for learning HTML development</p>
+        </div>
+    </div>
+
+    <script>
+        // Add click tracking for analytics (optional)
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const projectTitle = this.querySelector('.project-title').textContent;
+                console.log(`Opening Assignment: ${projectTitle}`);
+            });
+        });
+    </script>
+</body>
+</html>
